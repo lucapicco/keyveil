@@ -1,0 +1,31 @@
+/* Keyveil — English strings. Keys are the Italian source text used in the code. */
+
+"Cosa vuoi pulire oggi?" = "What needs cleaning today?";
+"Schermo e tastiera" = "Screen and keyboard";
+"Solo tastiera" = "Keyboard only";
+"Tasti per riattivare il Mac" = "Keys to wake the Mac";
+"sx" = "L";
+"dx" = "R";
+"%@ sinistro + %@ destro" = "Left %@ + right %@";
+"Avvia pulizia" = "Start cleaning";
+"Consenti accesso" = "Allow access";
+"Apre Impostazioni di Sistema" = "Opens System Settings";
+"Keyveil funziona su un MacBook con il coperchio aperto." = "Keyveil works on a MacBook with the lid open.";
+"Serve una sola volta, per bloccare tastiera e trackpad." = "Needed only once, to lock the keyboard and trackpad.";
+"Lo schermo diventa nero e si bloccano tastiera e trackpad." = "The screen goes black and the keyboard and trackpad lock.";
+"Si bloccano tastiera e trackpad." = "The keyboard and trackpad lock.";
+"Stacca le mani: lo schermo diventa nero e tastiera e trackpad si bloccano." = "Hands off: the screen goes black and the keyboard and trackpad lock.";
+"Stacca le mani: tastiera e trackpad stanno per bloccarsi." = "Hands off: keyboard and trackpad are about to lock.";
+"Inizio tra" = "Starting in";
+"Inizio tra %lld secondi" = "Starting in %lld seconds";
+"Tastiera bloccata" = "Keyboard locked";
+"Tieni premuti per riattivare il Mac" = "Hold to wake the Mac";
+"Attivazione tra" = "Waking in";
+"Attivazione tra %lld" = "Waking in %lld";
+"Continua a tenere premuto" = "Keep holding";
+"Riattivazione in corso, ancora %lld secondi" = "Waking up, %lld seconds left";
+"Serve il permesso di Keyveil in Impostazioni di Sistema per riconoscere i tasti di uscita." = "Keyveil needs its permission in System Settings to recognize the exit keys.";
+"Impossibile avviare la pulizia. Controlla il permesso di Keyveil in Impostazioni di Sistema e riprova." = "Couldn’t start cleaning. Check Keyveil’s permission in System Settings and try again.";
+"Scollega il monitor esterno per usare Keyveil." = "Unplug the external monitor to use Keyveil.";
+"Stacca le mani dalla tastiera" = "Take your hands off the keyboard";
+"Inizio tra %lld" = "Starting in %lld";

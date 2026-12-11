@@ -1,0 +1,31 @@
+/* Keyveil — Italian strings. Keys are the Italian source text used in the code. */
+
+"Cosa vuoi pulire oggi?" = "Cosa vuoi pulire oggi?";
+"Schermo e tastiera" = "Schermo e tastiera";
+"Solo tastiera" = "Solo tastiera";
+"Tasti per riattivare il Mac" = "Tasti per riattivare il Mac";
+"sx" = "sx";
+"dx" = "dx";
+"%@ sinistro + %@ destro" = "%@ sinistro + %@ destro";
+"Avvia pulizia" = "Avvia pulizia";
+"Consenti accesso" = "Consenti accesso";
+"Apre Impostazioni di Sistema" = "Apre Impostazioni di Sistema";
+"Keyveil funziona su un MacBook con il coperchio aperto." = "Keyveil funziona su un MacBook con il coperchio aperto.";
+"Serve una sola volta, per bloccare tastiera e trackpad." = "Serve una sola volta, per bloccare tastiera e trackpad.";
+"Lo schermo diventa nero e si bloccano tastiera e trackpad." = "Lo schermo diventa nero e si bloccano tastiera e trackpad.";
+"Si bloccano tastiera e trackpad." = "Si bloccano tastiera e trackpad.";
+"Stacca le mani: lo schermo diventa nero e tastiera e trackpad si bloccano." = "Stacca le mani: lo schermo diventa nero e tastiera e trackpad si bloccano.";
+"Stacca le mani: tastiera e trackpad stanno per bloccarsi." = "Stacca le mani: tastiera e trackpad stanno per bloccarsi.";
+"Inizio tra" = "Inizio tra";
+"Inizio tra %lld secondi" = "Inizio tra %lld secondi";
+"Tastiera bloccata" = "Tastiera bloccata";
+"Tieni premuti per riattivare il Mac" = "Tieni premuti per riattivare il Mac";
+"Attivazione tra" = "Attivazione tra";
+"Attivazione tra %lld" = "Attivazione tra %lld";
+"Continua a tenere premuto" = "Continua a tenere premuto";
+"Riattivazione in corso, ancora %lld secondi" = "Riattivazione in corso, ancora %lld secondi";
+"Serve il permesso di Keyveil in Impostazioni di Sistema per riconoscere i tasti di uscita." = "Serve il permesso di Keyveil in Impostazioni di Sistema per riconoscere i tasti di uscita.";
+"Impossibile avviare la pulizia. Controlla il permesso di Keyveil in Impostazioni di Sistema e riprova." = "Impossibile avviare la pulizia. Controlla il permesso di Keyveil in Impostazioni di Sistema e riprova.";
+"Scollega il monitor esterno per usare Keyveil." = "Scollega il monitor esterno per usare Keyveil.";
+"Stacca le mani dalla tastiera" = "Stacca le mani dalla tastiera";
+"Inizio tra %lld" = "Inizio tra %lld";

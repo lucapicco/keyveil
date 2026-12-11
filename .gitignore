@@ -1,0 +1,13 @@
+# Build output
+.build/
+build/
+
+# Private project notes, media and the website (published separately)
+docs/
+media/
+site/
+CLAUDE.md
+**/CLAUDE.md
+
+# macOS
+.DS_Store
