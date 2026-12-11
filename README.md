@@ -2,7 +2,7 @@
 
 **Grab a cloth, your Mac won't notice.**
 
-Keyveil is a small, free Mac app that puts your MacBook in cleaning mode: the screen goes black and the keyboard and trackpad ignore every touch, so you can wipe them without waking anything up or triggering shortcuts. When you're done, hold the two keys you chose (left + right ⌘, ⌥ or ⇧) for 3 seconds and everything is back as it was.
+Keyveil is a small, free Mac app that puts your MacBook in cleaning mode: the screen goes black and the keyboard and trackpad ignore every touch, so you can wipe them without waking anything up or triggering shortcuts. When you're done, hold the two keys you chose for 3 seconds and everything is back as it was.
 
 Two modes:
 
