@@ -10,16 +10,12 @@ Two modes:
 - **Keyboard only** — keyboard and trackpad are locked while the screen stays usable, for example to keep watching a video.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/images/window-dark.jpg">
-    <img src=".github/images/window-light.jpg" width="480" alt="Keyveil window: choose Screen and keyboard or Keyboard only, the keys that wake the Mac, and Start cleaning">
-  </picture>
+  <img src=".github/images/window.jpg" width="720" alt="Keyveil window: choose Screen and keyboard or Keyboard only, the keys that wake the Mac, and Start cleaning">
 </p>
 <p align="center">
-  <img src=".github/images/countdown.jpg" width="320" alt="Before cleaning: a countdown while the dots fade to black">
-  <img src=".github/images/unlock.jpg" width="320" alt="To get back: hold left and right Command until the countdown ends">
+  <img src=".github/images/countdown.jpg" width="356" alt="Before cleaning: a countdown while the dots fade to black">
+  <img src=".github/images/unlock.jpg" width="356" alt="To get back: hold left and right Command until the countdown ends">
 </p>
-<p align="center"><sub>Shown in Italian. The app is also available in English.</sub></p>
 
 ## Privacy
 
