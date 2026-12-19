@@ -12,9 +12,11 @@ DMG="build/Keyveil.dmg"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
-# What people see when they open the DMG: the app and a shortcut to Applications to drag it onto
+# What people see when they open the DMG: the app, a shortcut to Applications to drag it onto
+# and a short read-me with the install steps (Italian and English)
 cp -R build/publish/Keyveil.app "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
+cp "scripts/dmg/Leggimi – Read Me.txt" "$STAGE/"
 
 rm -f "$DMG"
 hdiutil create -volname "Keyveil" -srcfolder "$STAGE" -format UDZO -fs HFS+ -ov "$DMG" >/dev/null

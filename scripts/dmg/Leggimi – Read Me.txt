@@ -1,0 +1,102 @@
+KEYVEIL — LEGGIMI
+(English below)
+
+Keyveil mette il MacBook in modalità pulizia: lo schermo diventa nero
+e tastiera e trackpad non reagiscono, così puoi pulirli senza premere
+niente per sbaglio.
+
+Serve un MacBook con Apple silicon e macOS 14 o successivo, con il
+coperchio aperto e senza monitor esterni collegati.
+
+
+INSTALLAZIONE (si fa una volta sola)
+
+1. Trascina Keyveil nella cartella Applicazioni.
+
+2. Apri Keyveil da Applicazioni. Al primo avvio macOS avvisa che non
+   può verificarla: premi Fine (non Sposta nel Cestino).
+   Succede perché Keyveil è un progetto indipendente e non ho
+   l'abbonamento sviluppatore di Apple.
+   Poi apri Impostazioni di Sistema › Privacy e sicurezza, scorri fino
+   a Sicurezza, fai clic su Apri comunque e conferma con la password
+   del Mac.
+
+3. Keyveil si apre: fai clic su Consenti accesso e attiva Keyveil
+   nella pagina delle Impostazioni che si apre. È il permesso che
+   serve per bloccare tastiera e trackpad.
+
+
+USO
+
+Scegli cosa pulire e fai clic su Avvia pulizia.
+Per uscire, tieni premuti per 3 secondi i due tasti che hai scelto
+(per esempio ⌘ sinistro e ⌘ destro).
+
+Keyveil non registra né invia i tasti e non si collega a internet.
+
+
+DISINSTALLAZIONE
+
+Trascina Keyveil dalla cartella Applicazioni nel Cestino, poi togli
+Keyveil dall'elenco del permesso in Impostazioni di Sistema ›
+Privacy e sicurezza.
+
+
+Guida con le animazioni e domande frequenti:
+https://keyveil.lucapicco.com
+
+Codice sorgente (licenza GPL v3):
+https://github.com/lucapicco/keyveil
+
+
+────────────────────────────────────────────────────────────────────
+
+
+KEYVEIL — READ ME
+
+Keyveil puts your MacBook in cleaning mode: the screen goes black and
+the keyboard and trackpad ignore every touch, so you can wipe them
+without pressing anything by mistake.
+
+You need a MacBook with Apple silicon and macOS 14 or later, with the
+lid open and no external display connected.
+
+
+INSTALL (you only do this once)
+
+1. Drag Keyveil into the Applications folder.
+
+2. Open Keyveil from Applications. The first time, macOS says it
+   can't verify the app: click Done (not Move to Trash).
+   This happens because Keyveil is an independent project and I don't
+   have a paid Apple developer membership.
+   Then open System Settings › Privacy & Security, scroll down to
+   Security, click Open Anyway and confirm with your Mac's password.
+
+3. Keyveil opens: click Allow access and turn on Keyveil on the
+   Settings page that opens. It's the permission needed to lock the
+   keyboard and trackpad.
+
+
+USE
+
+Choose what to clean and click Start cleaning.
+To get back, hold the two keys you chose for 3 seconds
+(for example left ⌘ and right ⌘).
+
+Keyveil never records or sends keystrokes and doesn't connect to the
+internet.
+
+
+UNINSTALL
+
+Drag Keyveil from the Applications folder to the Trash, then remove
+Keyveil from the permission list in System Settings ›
+Privacy & Security.
+
+
+Step-by-step guide with animations, and FAQ:
+https://keyveil.lucapicco.com/en/
+
+Source code (GPL v3 licence):
+https://github.com/lucapicco/keyveil
