@@ -67,7 +67,7 @@ struct ContentView: View {
                     .keyboardShortcut(.defaultAction)
                     .disabled(!session.canStart)
             } else {
-                Button("Consenti accesso") { InputBlocker.requestPermission() }
+                Button("Consenti accesso") { explainPermissionThenRequest() }
                     .buttonStyle(PrimaryButtonStyle())
                     .keyboardShortcut(.defaultAction)
                     .accessibilityHint("Apre Impostazioni di Sistema")
@@ -83,6 +83,25 @@ struct ContentView: View {
                 .animation(Theme.Motion.toggle, value: startHint)
         }
         .frame(maxWidth: .infinity)
+    }
+
+    /// Recent macOS versions follow the switch with strong, generic warnings («it can see
+    /// everything you type»…). Saying so first, and what Keyveil really does, keeps people from
+    /// giving up halfway. A native sheet: the standard way to confirm before an action on the Mac.
+    private func explainPermissionThenRequest() {
+        let alert = NSAlert()
+        alert.messageText = String(localized: "Gli avvisi di macOS sono generici")
+        alert.informativeText = String(localized: "Sono uguali per ogni app con questo permesso. Keyveil blocca solo tastiera e trackpad mentre pulisci: non registra i tasti e non si collega a internet. Il codice è pubblico.")
+        alert.addButton(withTitle: String(localized: "Continua"))
+        alert.addButton(withTitle: String(localized: "Annulla"))
+        let proceed = { (response: NSApplication.ModalResponse) in
+            if response == .alertFirstButtonReturn { InputBlocker.requestPermission() }
+        }
+        if let window = NSApp.keyWindow ?? NSApp.windows.first(where: \.isVisible) {
+            alert.beginSheetModal(for: window, completionHandler: proceed)
+        } else {
+            proceed(alert.runModal())
+        }
     }
 
     /// Status line under the CTA: last error, why it's disabled, or what will happen.

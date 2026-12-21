@@ -12,6 +12,10 @@
 "Apre Impostazioni di Sistema" = "Opens System Settings";
 "Keyveil funziona su un MacBook con il coperchio aperto." = "Keyveil works on a MacBook with the lid open.";
 "Serve una sola volta, per bloccare tastiera e trackpad." = "Needed only once, to lock the keyboard and trackpad.";
+"Gli avvisi di macOS sono generici" = "macOS warnings are generic";
+"Sono uguali per ogni app con questo permesso. Keyveil blocca solo tastiera e trackpad mentre pulisci: non registra i tasti e non si collega a internet. Il codice è pubblico." = "They're the same for every app with this permission. Keyveil only locks the keyboard and trackpad while you clean: it doesn't record keys or connect to the internet. The code is public.";
+"Continua" = "Continue";
+"Annulla" = "Cancel";
 "Lo schermo diventa nero e si bloccano tastiera e trackpad." = "The screen goes black and the keyboard and trackpad lock.";
 "Si bloccano tastiera e trackpad." = "The keyboard and trackpad lock.";
 "Stacca le mani: lo schermo diventa nero e tastiera e trackpad si bloccano." = "Hands off: the screen goes black and the keyboard and trackpad lock.";

@@ -21,9 +21,23 @@ INSTALLAZIONE (si fa una volta sola)
    a Sicurezza, fai clic su Apri comunque e conferma con la password
    del Mac.
 
-3. Keyveil si apre: fai clic su Consenti accesso e attiva Keyveil
-   nella pagina delle Impostazioni che si apre. È il permesso che
-   serve per bloccare tastiera e trackpad.
+3. Keyveil si apre: fai clic su Consenti accesso. Si apre la pagina
+   delle Impostazioni con il permesso che serve per bloccare tastiera
+   e trackpad. Il resto dipende dalla versione di macOS
+   (menu Apple › Informazioni su questo Mac):
+
+   macOS 27.3 o successivo
+   - premi + e scegli Keyveil sotto Richieste recenti;
+   - nell'avviso premi Ignora protezioni di sistema
+     (NON il pulsante blu Scegli app);
+   - premi OK su ognuna delle voci: solo dopo l'ultima si attiva
+     Consenti di ignorare le protezioni di sistema e app;
+   - conferma con Touch ID o password.
+   Gli avvisi di macOS sono generici, uguali per ogni app con questo
+   permesso: Keyveil lo usa solo per bloccare tastiera e trackpad.
+
+   Versioni precedenti
+   - attiva l'interruttore accanto a Keyveil.
 
 
 USO
@@ -73,9 +87,22 @@ INSTALL (you only do this once)
    Then open System Settings › Privacy & Security, scroll down to
    Security, click Open Anyway and confirm with your Mac's password.
 
-3. Keyveil opens: click Allow access and turn on Keyveil on the
-   Settings page that opens. It's the permission needed to lock the
-   keyboard and trackpad.
+3. Keyveil opens: click Allow access. The Settings page with the
+   permission needed to lock the keyboard and trackpad opens. The rest
+   depends on your macOS version (Apple menu › About This Mac):
+
+   macOS 27.3 or later
+   - click + and choose Keyveil under Recently Requested;
+   - in the alert, click Override System Protections
+     (NOT the blue Choose Apps button);
+   - click OK on every item: only after the last one does
+     Allow System & App Protection Override become available;
+   - confirm with Touch ID or your password.
+   macOS's warnings are generic, the same for every app with this
+   permission: Keyveil uses it only to lock the keyboard and trackpad.
+
+   Earlier versions
+   - turn on the switch next to Keyveil.
 
 
 USE

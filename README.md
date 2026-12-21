@@ -21,7 +21,7 @@ Two modes:
 
 - Keyveil never records, stores or sends keystrokes. It only looks at the modifier keys to recognise the exit combination. See [`InputBlocker.swift`](Sources/Keyveil/InputBlocker.swift).
 - It doesn't connect to the internet: no accounts, analytics or ads.
-- It needs one permission (Accessibility, called *Device Control and Data Access* on macOS 27), only to block input. You can remove it at any time in System Settings.
+- It needs one permission, only to block input. Its name in **System Settings › Privacy & Security** depends on the macOS version: *Accessibility* up to macOS 26, *Device Control and Data Access* on early macOS 27, *System & App Protection Override* from macOS 27.3. **Allow access** in Keyveil opens the right page. You can remove the permission at any time.
 
 ## Requirements
 

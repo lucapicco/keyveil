@@ -1,3 +1,4 @@
+import AppKit
 import ApplicationServices
 import CoreGraphics
 
@@ -15,9 +16,19 @@ final class InputBlocker {
 
     static var hasPermission: Bool { AXIsProcessTrusted() }
 
+    /// The list in System Settings that holds the permission the event tap needs. Its name keeps
+    /// changing (Accessibility up to macOS 26, «Device Control and Data Access» on early macOS 27,
+    /// «System & App Protection Override» from 27.3), but this anchor still opens it.
+    private static let permissionSettingsURL = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
+
     static func requestPermission() {
+        // Registers the request (Keyveil joins the list switched off, or «Recently Requested» from
+        // macOS 27.3) and, the first time only, shows macOS's prompt
         let key = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
         _ = AXIsProcessTrustedWithOptions([key: true] as CFDictionary)
+        // macOS doesn't prompt again once Keyveil is in the list (after a refusal, a macOS
+        // update or a new version): open the list directly, so the button always does something
+        if let url = permissionSettingsURL { NSWorkspace.shared.open(url) }
     }
 
     var isRunning: Bool { tap != nil }
