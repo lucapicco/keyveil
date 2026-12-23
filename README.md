@@ -63,7 +63,7 @@ swift build                    # compile only
 
 ## About
 
-Keyveil is a personal project by [Luca Picco](https://www.lucapicco.com), a UX designer, maintained in my spare time. If it's useful to you, you can [buy me a coffee](https://ko-fi.com/lucapicco).
+Keyveil is a personal project by [Luca Picco](https://www.lucapicco.com), a UX designer, maintained in my spare time.
 
 Keyveil is not affiliated with Apple. Mac and MacBook are trademarks of Apple Inc.
 
