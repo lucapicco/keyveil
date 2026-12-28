@@ -342,7 +342,7 @@ final class CleaningSession: ObservableObject {
 
         let applyZero = {
             if let display { DisplayControl.setBrightness(0, of: display) }
-            keyboard?.setBrightness(0)
+            keyboard?.setBrightness(0, commit: false)   // temporary: the user's level stays saved
         }
         applyZero()
         brightnessTimer?.invalidate()
