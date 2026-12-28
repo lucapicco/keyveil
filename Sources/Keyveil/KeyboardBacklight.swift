@@ -44,10 +44,11 @@ final class KeyboardBacklight {
         return fn(client, Self.getSelector, keyboardID)
     }
 
-    // Keyveil must never save 0 as the user's level: macOS would then keep the keyboard dark after
-    // the session, for example when the Mac is reopened. Two rules guarantee it:
-    // - darkening is always temporary (`commit: false`; committing is what the brightness slider does);
-    // - only a lit level is ever written back. macOS can report 0 while it is holding the light off
+    // Every change is committed, as the brightness slider does. The temporary mode (`commit: false`)
+    // was tried in 1.0.2–1.0.4 and dropped: macOS then ignored the brightness slider after a session.
+    // So 0 is saved while cleaning; to keep it from outliving the session:
+    // - it is written only when the keyboard is lit, normally once per session;
+    // - only a lit level is ever put back. macOS can report 0 while it is holding the light off
     //   itself (idle, screen asleep), and that 0 is not the user's choice.
 
     /// Below this the keyboard counts as dark.
@@ -59,18 +60,17 @@ final class KeyboardBacklight {
         return level
     }
 
-    /// Turns the light off without saving 0 as the user's level. macOS ignores the brightness keys
-    /// and automatic brightness from here until `restore(_:)`.
-    func darken() {
-        guard let client, client.responds(to: Self.setCommitSelector) else { return }
-        let fn = unsafeBitCast(client.method(for: Self.setCommitSelector), to: SetBrightnessCommit.self)
-        _ = fn(client, Self.setCommitSelector, 0, 0, false, keyboardID)
+    /// Turns the light off. Call `restore(_:)` with the previous level when done.
+    func darken() { set(0) }
+
+    /// Puts the user's level back.
+    func restore(_ level: Float) {
+        guard level >= Self.lit else { return }
+        set(min(1, level))
     }
 
-    /// Puts the user's level back and saves it, which also hands control back to macOS.
-    func restore(_ level: Float) {
-        guard let client, level >= Self.lit else { return }
-        let level = min(1, level)
+    private func set(_ level: Float) {
+        guard let client else { return }
         if client.responds(to: Self.setCommitSelector) {
             let fn = unsafeBitCast(client.method(for: Self.setCommitSelector), to: SetBrightnessCommit.self)
             _ = fn(client, Self.setCommitSelector, level, 0, true, keyboardID)

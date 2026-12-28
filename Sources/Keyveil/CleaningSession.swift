@@ -341,8 +341,8 @@ final class CleaningSession: ObservableObject {
         }
     }
 
-    /// The display API has no temporary mode (unlike the keyboard's `commit: false`), so the fewer
-    /// writes the better: nothing is written while the display is already at 0.
+    /// macOS may take each write as the user's choice, so the fewer the better: nothing is written
+    /// while the display is already at 0.
     private func darkenDisplay() {
         guard screenOff, let display = builtInDisplay,
               let level = DisplayControl.brightness(of: display), level > 0.001 else { return }
