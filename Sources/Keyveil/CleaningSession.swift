@@ -329,24 +329,31 @@ final class CleaningSession: ObservableObject {
     /// Selected lights to 0, re-asserted periodically because auto-brightness may raise them.
     private func dim() {
         let display = screenOff ? builtInDisplay : nil
-        let keyboard = keyboardOff ? keyboardBacklight : nil
 
         if let display, savedBrightness == nil {
             savedBrightness = DisplayControl.brightness(of: display)
         }
-        if let keyboard, savedKeyboardBrightness == nil {
-            savedKeyboardBrightness = keyboard.brightness()
-        }
         // Before touching anything: remember how to undo it if the app dies mid-session.
         saveRecovery()
 
-        let applyZero = {
+        let applyZero = { [weak self] in
             if let display { DisplayControl.setBrightness(0, of: display) }
-            keyboard?.setBrightness(0, commit: false)   // temporary: the user's level stays saved
+            self?.darkenKeyboard()
         }
         applyZero()
         brightnessTimer?.invalidate()
         brightnessTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in applyZero() }
+    }
+
+    /// Keyboard already dark: nothing is written, so there is nothing to undo. Lit (at the start, or
+    /// later because macOS turned it on): remember the level first, then turn it off.
+    private func darkenKeyboard() {
+        guard keyboardOff, let level = keyboardBacklight.litLevel() else { return }
+        if savedKeyboardBrightness == nil {
+            savedKeyboardBrightness = level
+            saveRecovery()
+        }
+        keyboardBacklight.darken()
     }
 
     private func pauseDimming() {
@@ -355,7 +362,7 @@ final class CleaningSession: ObservableObject {
             DisplayControl.setBrightness(savedBrightness, of: display)
         }
         if let savedKeyboardBrightness {
-            keyboardBacklight.setBrightness(savedKeyboardBrightness)
+            keyboardBacklight.restore(savedKeyboardBrightness)
         }
     }
 
@@ -415,7 +422,7 @@ final class CleaningSession: ObservableObject {
             DisplayControl.setBrightness(brightness, of: display)
         }
         if let brightness = record.keyboardBrightness {
-            keyboardBacklight?.setBrightness(brightness)
+            keyboardBacklight?.restore(brightness)
         }
         if record.cursorDecoupled {
             CGAssociateMouseAndMouseCursorPosition(1)

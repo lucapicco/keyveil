@@ -15,6 +15,12 @@ final class KeyboardBacklight {
     private let client: NSObject?
     private let keyboardID: UInt64
 
+    /// For tests: a stand-in client, so the logic can run without touching the real keyboard.
+    init(client: NSObject, keyboardID: UInt64) {
+        self.client = client
+        self.keyboardID = keyboardID
+    }
+
     init() {
         _ = dlopen("/System/Library/PrivateFrameworks/CoreBrightness.framework/CoreBrightness", RTLD_LAZY)
         let client = (NSClassFromString("KeyboardBrightnessClient") as? NSObject.Type)?.init()
@@ -38,17 +44,36 @@ final class KeyboardBacklight {
         return fn(client, Self.getSelector, keyboardID)
     }
 
-    /// Sets the level. `commit: false` changes the light only: the level the user chose stays
-    /// saved, and macOS's automatic keyboard brightness does not take it as a choice to learn
-    /// from. The session's repeated zeroing must not be committed: committed every half second
-    /// for a whole session, a 0 could stay behind as the user's level (the backlight then
-    /// remained off later, after the session — reported 2026-12-28).
-    func setBrightness(_ value: Float, commit: Bool = true) {
-        guard let client else { return }
-        let level = max(0, min(1, value))
+    // Keyveil must never save 0 as the user's level: macOS would then keep the keyboard dark after
+    // the session, for example when the Mac is reopened. Two rules guarantee it:
+    // - darkening is always temporary (`commit: false`; committing is what the brightness slider does);
+    // - only a lit level is ever written back. macOS can report 0 while it is holding the light off
+    //   itself (idle, screen asleep), and that 0 is not the user's choice.
+
+    /// Below this the keyboard counts as dark.
+    private static let lit: Float = 0.01
+
+    /// Current level if the keyboard is lit, nil if it is dark or the API is unavailable.
+    func litLevel() -> Float? {
+        guard let level = brightness(), level >= Self.lit else { return nil }
+        return level
+    }
+
+    /// Turns the light off without saving 0 as the user's level. macOS ignores the brightness keys
+    /// and automatic brightness from here until `restore(_:)`.
+    func darken() {
+        guard let client, client.responds(to: Self.setCommitSelector) else { return }
+        let fn = unsafeBitCast(client.method(for: Self.setCommitSelector), to: SetBrightnessCommit.self)
+        _ = fn(client, Self.setCommitSelector, 0, 0, false, keyboardID)
+    }
+
+    /// Puts the user's level back and saves it, which also hands control back to macOS.
+    func restore(_ level: Float) {
+        guard let client, level >= Self.lit else { return }
+        let level = min(1, level)
         if client.responds(to: Self.setCommitSelector) {
             let fn = unsafeBitCast(client.method(for: Self.setCommitSelector), to: SetBrightnessCommit.self)
-            _ = fn(client, Self.setCommitSelector, level, 0, commit, keyboardID)
+            _ = fn(client, Self.setCommitSelector, level, 0, true, keyboardID)
         } else if client.responds(to: Self.setSelector) {
             let fn = unsafeBitCast(client.method(for: Self.setSelector), to: SetBrightness.self)
             _ = fn(client, Self.setSelector, level, keyboardID)

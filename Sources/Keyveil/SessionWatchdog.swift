@@ -91,7 +91,7 @@ final class SessionWatchdog {
             DisplayControl.setBrightness(brightness, of: display)
         }
         if let brightness = restore.keyboardBrightness {
-            keyboardBacklight.setBrightness(brightness)
+            keyboardBacklight.restore(brightness)
         }
         if restore.cursorDecoupled {
             CGAssociateMouseAndMouseCursorPosition(1)

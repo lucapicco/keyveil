@@ -7,8 +7,8 @@ set -euo pipefail
 
 # Version shown to people (CFBundleShortVersionString) and build number (CFBundleVersion):
 # raise both for every published release.
-VERSION="1.0.2"
-BUILD="3"
+VERSION="1.0.3"
+BUILD="4"
 
 cd "$(dirname "$0")/.."
 PUBLISH=false
