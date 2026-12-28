@@ -326,23 +326,31 @@ final class CleaningSession: ObservableObject {
 
     // MARK: Brightness
 
-    /// Selected lights to 0, re-asserted periodically because auto-brightness may raise them.
+    /// Selected lights to 0. Checked periodically, because auto-brightness may raise them, but
+    /// written again only if they did: normally each light is set to 0 once per session.
     private func dim() {
-        let display = screenOff ? builtInDisplay : nil
-
-        if let display, savedBrightness == nil {
-            savedBrightness = DisplayControl.brightness(of: display)
-        }
         // Before touching anything: remember how to undo it if the app dies mid-session.
         saveRecovery()
 
-        let applyZero = { [weak self] in
-            if let display { DisplayControl.setBrightness(0, of: display) }
+        darkenDisplay()
+        darkenKeyboard()
+        brightnessTimer?.invalidate()
+        brightnessTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
+            self?.darkenDisplay()
             self?.darkenKeyboard()
         }
-        applyZero()
-        brightnessTimer?.invalidate()
-        brightnessTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { _ in applyZero() }
+    }
+
+    /// The display API has no temporary mode (unlike the keyboard's `commit: false`), so the fewer
+    /// writes the better: nothing is written while the display is already at 0.
+    private func darkenDisplay() {
+        guard screenOff, let display = builtInDisplay,
+              let level = DisplayControl.brightness(of: display), level > 0.001 else { return }
+        if savedBrightness == nil {
+            savedBrightness = level
+            saveRecovery()
+        }
+        DisplayControl.setBrightness(0, of: display)
     }
 
     /// Keyboard already dark: nothing is written, so there is nothing to undo. Lit (at the start, or
